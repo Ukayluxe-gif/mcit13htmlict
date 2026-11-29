@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Smoke to AI — The History of Communication</title>
+<meta name="description" content="An interactive, scroll-driven journey through the history of communication technology — play with a signal fire, a drum, a Morse key, a radio dial and more.">
+<style>
+:root{--bg1:#07050c;--bg2:#2b1209;--fg:#f8eadf;--accent:#ff8a3d;--display:Georgia,serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#07050c;color:#f8eadf;font-family:var(--body);line-height:1.6;overflow-x:hidden}
+button,input{font:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:6px;background:#fff;color:#000;padding:.5rem 1rem;z-index:200}.skip:focus{left:6px}
+
+/* ===== themes ===== */
+.s-smoke{--bg1:#07050c;--bg2:#2b1209;--fg:#f8eadf;--accent:#ff8a3d;--display:Georgia,serif}
+.s-drums{--bg1:#2b1209;--bg2:#3d1c10;--fg:#f6e6d6;--accent:#ea6b3a;--display:Georgia,serif}
+.s-horns{--bg1:#3d1c10;--bg2:#4a3412;--fg:#fbefd6;--accent:#f2c14e;--display:"Palatino Linotype",Palatino,serif}
+.s-flags{--bg1:#4a3412;--bg2:#0d2a4a;--fg:#eef5ff;--accent:#ff5a5a;--display:"Trebuchet MS",sans-serif}
+.s-pigeons{--bg1:#0d2a4a;--bg2:#2f5f8f;--fg:#f3f8ff;--accent:#ffd479;--display:Georgia,serif}
+.s-writing{--bg1:#2f5f8f;--bg2:#efe2c2;--fg:#2a1d10;--accent:#8a3b12;--display:"Palatino Linotype",Palatino,serif}
+.s-postal{--bg1:#efe2c2;--bg2:#14301f;--fg:#f1ead6;--accent:#e2b04a;--display:Georgia,serif}
+.s-telegraph{--bg1:#14301f;--bg2:#1b1710;--fg:#eadfc4;--accent:#d9a441;--display:"Courier New",monospace;--body:"Courier New",monospace}
+.s-telephone{--bg1:#1b1710;--bg2:#0f2b2e;--fg:#f1ead8;--accent:#e0b972;--display:Didot,"Bodoni MT",Georgia,serif}
+.s-radio{--bg1:#0f2b2e;--bg2:#3a2414;--fg:#f7e6c9;--accent:#ffb347;--display:Rockwell,"Roboto Slab",Georgia,serif}
+.s-tv{--bg1:#3a2414;--bg2:#15151a;--fg:#f2f2f2;--accent:#ff3d7f;--display:"Arial Black",Impact,sans-serif}
+.s-internet{--bg1:#15151a;--bg2:#020b06;--fg:#d8ffe6;--accent:#2cff7a;--display:"Courier New",monospace;--body:"Courier New",monospace}
+.s-mobile{--bg1:#020b06;--bg2:#14123a;--fg:#eeeeff;--accent:#6c8cff;--display:system-ui,sans-serif}
+.s-social{--bg1:#14123a;--bg2:#3b0f4d;--fg:#fff0fb;--accent:#ff5ca8;--display:"Arial Black",system-ui,sans-serif}
+.s-ai{--bg1:#3b0f4d;--bg2:#02020a;--fg:#e9f7ff;--accent:#00e5ff;--display:system-ui,sans-serif}
+
+/* ===== chrome ===== */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:120;box-shadow:0 0 12px var(--accent)}
+.hud{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem clamp(.8rem,3vw,2rem);background:rgba(5,5,10,.6);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font-size:.85rem}
+.hud .brand{font-weight:700;text-decoration:none;white-space:nowrap}.hud .brand b{color:var(--accent)}
+.hud .now{flex:1;text-align:center;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud .now em{font-style:normal;color:var(--accent)}
+.snd{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:.25rem .8rem;cursor:pointer}
+.rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:9px}
+.rail a{position:relative;width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.28);display:block;transition:.25s}
+.rail a.on{background:var(--accent);box-shadow:0 0 12px var(--accent);transform:scale(1.5)}
+.rail a::after{content:attr(data-l);position:absolute;left:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.72rem;background:rgba(0,0,0,.8);color:#fff;padding:.15rem .55rem;border-radius:6px;opacity:0;pointer-events:none;transition:.2s}
+.rail a:hover::after,.rail a:focus-visible::after{opacity:1}
+@media(max-width:1100px){.rail{display:none}}
+@media(max-width:700px){.hud .now{display:none}}
+
+/* ===== hero ===== */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:6rem 1.2rem 9rem;background:linear-gradient(#07050c,#07050c);overflow:hidden;color:#f8eadf}
+#hc{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;z-index:2;max-width:860px;pointer-events:none}
+.hero-in a{pointer-events:auto}
+.eyebrow{letter-spacing:.32em;font-size:.74rem;color:#ff8a3d;text-transform:uppercase}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2.8rem,10vw,7rem);line-height:1;margin:.9rem 0 1.1rem;font-weight:700}
+.hero .sm{background:linear-gradient(#ffd08a,#ff6a1a 60%,#7a2b0b);-webkit-background-clip:text;background-clip:text;color:transparent;animation:flick 2.4s infinite}
+.hero .ai{font-family:system-ui,sans-serif;font-weight:300;letter-spacing:.04em;color:#00e5ff;text-shadow:0 0 18px #00e5ff,0 0 40px #0077ff;animation:glitch 4s infinite}
+@keyframes flick{0%,100%{filter:brightness(1)}45%{filter:brightness(1.25)}55%{filter:brightness(.9)}}
+@keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(3px,-1px) skewX(6deg)}95%{transform:translate(-3px,1px)}97%{transform:none}}
+.hero p.lead{color:#d9c8b8;font-size:clamp(1rem,2.2vw,1.2rem);max-width:58ch;margin:0 auto 1.8rem}
+.btn{display:inline-block;padding:.85rem 1.7rem;border-radius:99px;border:1px solid #ff8a3d;background:rgba(255,138,61,.12);color:#fff;font-weight:700;text-decoration:none;transition:.25s;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:#ff8a3d;color:#111;box-shadow:0 0 30px rgba(255,138,61,.6)}
+.ribbon{position:absolute;left:0;right:0;bottom:1.6rem;z-index:2;display:flex;justify-content:center;gap:clamp(.2rem,1.2vw,.8rem);padding:0 .6rem;flex-wrap:wrap}
+.ribbon a{width:clamp(30px,5vw,44px);height:clamp(30px,5vw,44px);border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:clamp(.9rem,2.4vw,1.2rem);border:1px solid;background:rgba(0,0,0,.35);transition:.25s}
+.ribbon a:hover,.ribbon a:focus-visible{transform:translateY(-6px) scale(1.15)}
+.hero .tip{position:absolute;z-index:2;bottom:5.6rem;left:0;right:0;font-size:.78rem;color:#9a8c80}
+
+/* ===== scenes ===== */
+.scene{position:relative;padding:5.5rem 1.2rem 6rem;color:var(--fg);font-family:var(--body);background:linear-gradient(180deg,var(--bg1) 0,var(--bg2) 30%,var(--bg2) 100%)}
+.wrapS{position:relative;max-width:1100px;margin:0 auto}
+.ghost{position:absolute;right:-.2rem;top:-4.2rem;font:900 clamp(6rem,17vw,13rem)/1 var(--display);color:var(--accent);opacity:.1;pointer-events:none;user-select:none}
+.stage{position:relative;height:clamp(310px,48vw,440px);border-radius:22px;overflow:hidden;background:rgba(0,0,0,.4);border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);box-shadow:0 24px 60px rgba(0,0,0,.38),0 0 44px color-mix(in srgb,var(--accent) 18%,transparent);color:#fff;font-family:system-ui,sans-serif}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:.8rem;color:#fff;text-shadow:0 1px 5px #000;pointer-events:none;z-index:4;padding:0 .6rem}
+.badge{position:absolute;top:12px;left:12px;font-size:.76rem;padding:.28rem .75rem;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;z-index:4}
+.badge b{color:var(--accent)}
+.ctl{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;z-index:5;width:calc(100% - 1.5rem)}
+.b{padding:.5rem 1rem;border-radius:99px;border:1px solid var(--accent);background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-size:.85rem;transition:.2s}
+.b:hover,.b:focus-visible{background:var(--accent);color:#111}
+.ring{position:absolute;width:16px;height:16px;border:3px solid var(--accent);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;animation:ringx 1.2s ease-out forwards;z-index:2}
+@keyframes ringx{to{width:420px;height:420px;opacity:0;border-width:1px}}
+
+.row2{display:grid;grid-template-columns:1fr 1.1fr;gap:2.2rem;margin-top:2.2rem;align-items:start}
+@media(max-width:820px){.row2{grid-template-columns:1fr}}
+.num{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+.scene h2{font-family:var(--display);font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.1;margin:.4rem 0 .3rem}
+.when{font-size:.88rem;opacity:.75;margin-bottom:1rem}
+.scene p.tx{font-size:1.05rem;opacity:.95}
+.reach{display:inline-block;margin-top:1.1rem;font-size:.8rem;padding:.3rem .85rem;border-radius:99px;border:1px dashed var(--accent);color:var(--accent)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+
+/* video */
+.video{border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:rgba(0,0,0,.45);color:#fff}
+.vhead{display:flex;justify-content:space-between;align-items:center;padding:.5rem .9rem;font-size:.78rem;background:color-mix(in srgb,var(--accent) 22%,rgba(0,0,0,.6))}
+.frame{position:relative;aspect-ratio:16/9;background:#000}
+.frame iframe,.frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.slot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;text-align:center;padding:.8rem;font-size:.82rem;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--accent) 22%,#000),#000 78%)}
+.slot .big{font-size:2rem}
+.slot form{display:flex;gap:.4rem;width:100%;max-width:340px}
+.slot input[type=text]{flex:1;min-width:0;padding:.45rem .7rem;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:.8rem}
+.mini{padding:.4rem .8rem;border-radius:8px;border:1px solid var(--accent);background:transparent;color:#fff;font-size:.78rem;cursor:pointer;text-decoration:none;display:inline-block}
+.mini:hover,.mini:focus-visible{background:var(--accent);color:#111}
+.slot input[type=file]{display:none}
+.slot .rowb{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.err{color:#ff9a9a;min-height:1em}
+
+/* ===== scene internals ===== */
+.drumbtn,.hornbtn{background:none;border:0;cursor:pointer;position:absolute}
+.drumbtn{left:50%;top:46%;transform:translate(-50%,-50%)}
+.drumbtn svg{width:min(230px,45vw);display:block;filter:drop-shadow(0 12px 18px #000)}
+.drumbtn.hit svg{animation:pulse .18s}
+@keyframes pulse{50%{transform:scale(.93)}}
+.hornico{position:absolute;left:14%;top:44%;font-size:5rem;transform:translate(-50%,-50%) rotate(-12deg);filter:drop-shadow(0 0 18px var(--accent))}
+.hornico.blow{animation:blow .25s infinite}
+@keyframes blow{50%{transform:translate(-50%,-50%) rotate(-12deg) scale(1.12)}}
+.meaning{position:absolute;right:6%;top:30%;width:44%;font-size:clamp(1rem,2.4vw,1.5rem);font-family:Georgia,serif;text-align:left}
+.sea{position:absolute;left:-10%;right:-10%;bottom:0;height:38%;background:repeating-linear-gradient(100deg,#0c3a66 0 40px,#124b82 40px 80px);animation:sea 6s linear infinite;opacity:.85}
+@keyframes sea{to{background-position:160px 0}}
+.wv{transform-box:fill-box;transform-origin:0 50%;animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:skewY(-7deg) scaleX(1)}50%{transform:skewY(7deg) scaleX(.9)}}
+.sky{position:absolute;inset:0;background:linear-gradient(#5aa0d8,#bfe0f7 70%,#ffe9b8)}
+.cloud{position:absolute;font-size:3.2rem;opacity:.85;animation:drift 38s linear infinite}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(110vw)}}
+.pig{position:absolute;font-size:2.6rem;left:12%;top:60%;transform:translate(-50%,-50%);z-index:3;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.tower{position:absolute;bottom:8%;font-size:4rem;z-index:2}
+.paper{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-1.2deg);width:min(560px,86%);min-height:190px;padding:1.6rem 2rem;background:radial-gradient(circle at 30% 20%,#f7ecd0,#e6d3a3);border-radius:6px;box-shadow:0 14px 36px #000a;color:#3a2410}
+.ink{font:italic clamp(1.4rem,3.6vw,2.3rem)/1.4 "Brush Script MT","Segoe Script",Georgia,cursive;min-height:3em;word-break:break-word}
+.pen{display:inline-block;transform:rotate(-20deg);font-size:1.4rem}
+.in-txt{flex:1;min-width:140px;max-width:320px;padding:.5rem .9rem;border-radius:99px;border:1px solid var(--accent);background:rgba(0,0,0,.55);color:#fff}
+.key{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;border:6px solid #d9a441;background:radial-gradient(circle at 35% 30%,#3a2d10,#120d04);color:#f2d68f;font-size:.85rem;cursor:pointer;box-shadow:0 10px 24px #000,inset 0 0 20px #000}
+.key:active,.key.dn{transform:translate(-50%,-47%) scale(.96);background:radial-gradient(circle,#d9a441,#5a3d0a);color:#111}
+.tape{position:absolute;left:5%;right:5%;top:14px;background:#efe2c2;color:#2a1d10;font:600 1.1rem "Courier New",monospace;padding:.6rem .9rem;border-radius:4px;box-shadow:0 4px 10px #0008;min-height:4.4rem;z-index:3}
+.tape small{display:block;opacity:.65;font-size:.72rem}
+.phone{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:8rem;line-height:1}
+.phone.ringing{animation:rng .12s infinite}
+@keyframes rng{0%,100%{transform:translate(-50%,-50%) rotate(-5deg)}50%{transform:translate(-50%,-50%) rotate(5deg)}}
+.say{position:absolute;left:6%;right:6%;top:10px;z-index:3;display:flex;flex-direction:column;gap:.5rem}
+.say div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:.55rem .9rem;font-family:Georgia,serif;font-size:clamp(.9rem,2.2vw,1.15rem);animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.dial{position:absolute;left:6%;right:6%;bottom:14px;z-index:5;display:flex;flex-direction:column;gap:.4rem;align-items:stretch}
+.dial input[type=range]{width:100%;accent-color:var(--accent)}
+.dial .lab{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem;align-items:center}
+.stat{position:absolute;top:12px;left:0;right:0;text-align:center;font-size:1.05rem;font-weight:700;z-index:4;text-shadow:0 2px 8px #000}
+.crt{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(540px,92%);aspect-ratio:4/3;max-height:78%;border-radius:28px/40px;background:#2a2a2e;padding:16px;box-shadow:0 18px 40px #000,inset 0 0 0 4px #444}
+.crt .scr{position:relative;width:100%;height:100%;border-radius:18px/26px;overflow:hidden;background:#000;box-shadow:inset 0 0 40px #000}
+.crt canvas{position:static!important;image-rendering:pixelated}
+.crt .scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.28) 2px 4px);pointer-events:none}
+.phn{position:absolute;left:34%;top:50%;transform:translate(-50%,-50%);width:190px;height:340px;border-radius:30px;border:6px solid #1a1a22;background:#0b0b16;box-shadow:0 14px 34px #000;overflow:hidden;display:flex;flex-direction:column}
+.phn .top{display:flex;justify-content:space-between;align-items:center;padding:.4rem .9rem;font-size:.66rem;background:#10102a}
+.bars{display:flex;gap:2px;align-items:flex-end;height:11px}.bars i{width:3px;background:#6c8cff;animation:bar 1.6s infinite}
+.bars i:nth-child(1){height:3px}.bars i:nth-child(2){height:6px;animation-delay:.2s}.bars i:nth-child(3){height:9px;animation-delay:.4s}.bars i:nth-child(4){height:11px;animation-delay:.6s}
+@keyframes bar{50%{opacity:.35}}
+.msgs{flex:1;padding:.5rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;overflow:hidden}
+.msgs div{background:#6c8cff;color:#fff;border-radius:12px;padding:.35rem .6rem;font-size:.7rem;animation:pop .4s;align-self:flex-end;max-width:90%}
+.msgs div.r{background:#26264a;align-self:flex-start}
+.side{position:absolute;left:60%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.6rem;z-index:5}
+.chatw{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(560px,92%);height:78%;border-radius:16px;background:rgba(0,10,20,.7);border:1px solid var(--accent);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 40px color-mix(in srgb,var(--accent) 35%,transparent)}
+.chatw .h{padding:.5rem .9rem;font-size:.78rem;border-bottom:1px solid rgba(255,255,255,.15);color:var(--accent)}
+.chatw .m{flex:1;overflow:auto;padding:.7rem;display:flex;flex-direction:column;gap:.5rem}
+.chatw .m div{max-width:86%;padding:.5rem .8rem;border-radius:14px;font-size:.88rem;animation:pop .4s}
+.chatw .u{align-self:flex-end;background:#1d4ed8}.chatw .a{align-self:flex-start;background:rgba(0,229,255,.14);border:1px solid rgba(0,229,255,.5)}
+.chatw .c{display:flex;gap:.4rem;padding:.5rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.15)}
+.chatw .c input{flex:1;min-width:120px;padding:.4rem .8rem;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff}
+.fl{position:absolute;font-size:1.8rem;pointer-events:none;animation:fl 2.2s ease-out forwards;z-index:6}
+@keyframes fl{to{transform:translateY(-190px) scale(1.5);opacity:0}}
+.feed{position:absolute;left:5%;right:5%;top:14px;bottom:44px;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;overflow:hidden}
+.feed div{align-self:flex-start;max-width:78%;padding:.5rem .9rem;border-radius:18px 18px 18px 4px;font-size:.9rem;font-weight:600;animation:pop .5s;color:#fff}
+
+
+/* ===== v3 additions ===== */
+.vhead{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 10px,transparent 10px 22px);background-size:100% 5px;background-repeat:no-repeat;background-position:0 0;padding-top:.7rem}
+.slot .reel{font-size:2.4rem;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slot code,.about code{background:rgba(255,255,255,.12);padding:.05rem .4rem;border-radius:5px;font-size:.78rem}
+.slot .dim{opacity:.65;font-size:.74rem}
+.frame.drag{outline:3px dashed var(--accent);outline-offset:-6px}
+.era{margin:0 0 3.2rem;text-align:left}
+.era span{display:block;font:900 clamp(2rem,6.5vw,4.6rem)/1 var(--display);letter-spacing:.02em;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px var(--accent)}
+.era small{display:block;margin-top:.5rem;font-size:1rem;opacity:.85;letter-spacing:.08em}
+.era::after{content:"";display:block;margin-top:1.1rem;height:3px;width:min(260px,60%);background:linear-gradient(90deg,var(--accent),transparent)}
+.fact{margin-top:1rem;margin-right:.5rem}
+.factx{margin-top:.8rem;padding:.8rem 1rem;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:0 12px 12px 0;font-size:.95rem;animation:pop .5s}
+.factx[hidden]{display:none}
+.reach{margin-right:.5rem}
+#trail{position:fixed;inset:0;z-index:95;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:#000d;color:#fff;border:1px solid var(--accent);padding:.6rem 1.1rem;border-radius:99px;font:.85rem system-ui;z-index:150;opacity:0;pointer-events:none;transition:.35s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.race,.quizs{background:#02020a;color:#d9e6ee;padding:4.5rem 1.2rem 1rem;font-family:system-ui,sans-serif}
+.race .in2,.quizs .in2{max-width:900px;margin:0 auto}
+.race h2,.quizs h2{font:300 clamp(1.8rem,4vw,2.6rem) system-ui;color:#00e5ff;margin:.3rem 0 .6rem}
+.race .num,.quizs .num{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:#ff5ca8}
+.race p,.quizs p{color:#b8c8d2;margin-bottom:1rem}
+.lane{display:grid;grid-template-columns:150px 1fr 140px;gap:.7rem;align-items:center;margin:.55rem 0;font-size:.85rem}
+.lane .trk{position:relative;height:34px;border-radius:99px;background:#07151e;border:1px solid #1d3a48;overflow:hidden}
+.lane .trk::after{content:"🏁";position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+.lane .run{position:absolute;left:4px;top:50%;transform:translateY(-50%);font-size:1.3rem;transition:left 0s linear}
+.lane .tm{color:#7fe9ff;min-height:1.2em}
+.lane.win .tm::before{content:"🏆 "}
+@media(max-width:640px){.lane{grid-template-columns:1fr;gap:.25rem}.lane .tm{text-align:right}}
+.qbox{background:#06121a;border:1px solid #1d3a48;border-radius:18px;padding:1.4rem;min-height:260px}
+.qbox h3{font:600 1.25rem Georgia,serif;margin:.4rem 0 1rem;color:#fff}
+.qp{font-size:.8rem;color:#7fe9ff}
+.qo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem}
+.qo .b{text-align:left;border-radius:14px;border-color:#2a5668}
+.qo .b.ok{background:#1f9d57;border-color:#1f9d57;color:#fff}
+.qo .b.no{background:#b3263e;border-color:#b3263e;color:#fff}
+.qf{min-height:1.4em;margin-top:.8rem;color:#e6f6ff}
+.qres{text-align:center;padding:1rem}
+.qres .big{font:900 4rem system-ui;color:#00e5ff}
+.fn{columns:2;column-gap:2rem;margin:.6rem 0 1.2rem 1.2rem;font-size:.85rem;color:#9fb6c3}
+@media(max-width:560px){.fn{columns:1}}
+.vtools{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 1rem}
+
+footer{background:#02020a;color:#9aa;text-align:center;padding:2.4rem 1.2rem;font-size:.82rem}
+.about{background:#02020a;color:#d9e6ee;padding:4.5rem 1.2rem 1rem;font-family:system-ui,sans-serif}
+.about .in2{max-width:820px;margin:0 auto}
+.about h2{font:300 clamp(1.8rem,4vw,2.6rem) system-ui;color:#00e5ff;margin-bottom:.8rem}
+.about p{margin-bottom:.9rem;color:#b8c8d2}
+.about code{background:#10202a;padding:.1rem .4rem;border-radius:5px;color:#7fe9ff}
+.arc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;margin:1.5rem 0}
+.arc div{border:1px solid #1d3a48;border-radius:14px;padding:1rem;text-align:center;background:#06121a}
+.arc b{display:block;color:#00e5ff;font-size:1.05rem}
+.arc span{font-size:.8rem;color:#8fa6b3}
+#up{position:fixed;right:14px;bottom:14px;z-index:100;width:42px;height:42px;border-radius:50%;border:1px solid var(--accent);background:rgba(0,0,0,.6);color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:.3s}#up.on{opacity:1;pointer-events:auto}
+@media(max-width:560px){.phn{left:30%;width:160px;height:300px}.side{left:58%}.meaning{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#smoke">Skip to the timeline</a>
+<div id="bar"></div>
+<header class="hud">
+  <a class="brand" href="#home">Smoke <b>→</b> AI</a>
+  <div class="now" id="now" aria-live="polite"></div>
+  <button class="snd" id="vload" title="Select all your downloaded videos at once">🎞 Load my videos</button>
+  <button class="snd" id="snd" aria-pressed="true">🔊 Sound on</button>
+</header>
+<nav class="rail" id="rail" aria-label="Timeline milestones"></nav>
+
+<main>
+<section class="hero" id="home">
+  <canvas id="hc" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="eyebrow">History of Communication Technology</p>
+    <h1>From <span class="sm">smoke</span><br>to <span class="ai">AI</span></h1>
+    <p class="lead">Fifteen leaps in how humans reached each other. Every stop is playable — send a smoke signal, beat a drum, tap Morse code, tune a radio, then talk to an AI.</p>
+    <a class="btn" href="#smoke">Light the first signal 🔥</a>
+  </div>
+  <div class="tip">Click or tap anywhere in the dark to make smoke</div>
+  <div class="ribbon" id="ribbon"></div>
+</section>
+<div id="scenes"></div>
+
+<section class="race" id="race"><div class="in2">
+  <div class="num">Bonus round 1</div><h2>The Great Message Race 🏁</h2>
+  <p>Send one message 1,000 km. Who arrives first? Times are rough, illustrative figures, and the bars are time-compressed, not to scale.</p>
+  <div id="lanes"></div><button class="btn" id="go">Start the race</button>
+</div></section>
+<section class="quizs" id="quiz"><div class="in2">
+  <div class="num">Bonus round 2</div><h2>Test your signal sense 🎯</h2>
+  <div class="qbox" id="qbox" aria-live="polite"></div>
+</div></section>
+<section class="about" id="about">
+  <div class="in2">
+    <h2>The big picture</h2>
+    <p>The goal never changed: send a message farther, faster and clearer. Only the medium did.</p>
+    <div class="arc">
+      <div><b>Sight &amp; Sound</b><span>Smoke · Drums · Horns · Flags</span></div>
+      <div><b>Hand &amp; Paper</b><span>Pigeons · Writing · Post</span></div>
+      <div><b>Wires &amp; Waves</b><span>Telegraph · Telephone · Radio · TV</span></div>
+      <div><b>Data &amp; Dialogue</b><span>Internet · Mobile · Social · AI</span></div>
+    </div>
+    <h2>Using your own videos</h2>
+    <p>Every milestone has a video player that looks for a file in a <code>videos</code> folder placed right next to this <code>index.html</code>. Name each video like this (mp4 is best; webm also works):</p>
+    <ul class="fn" id="fn"></ul>
+    <p>Don't want to rename or move files? Use <strong>Load my videos</strong> and select all your downloaded videos at once (or pick the whole folder). The page matches them by number (<code>01…15</code>) or by a keyword in the file name such as <code>drum</code>, <code>telegraph</code>, <code>radio</code>. Videos loaded this way last until you refresh the page.</p>
+    <div class="vtools"><button class="btn" id="vfolder">📁 Pick my videos folder</button><button class="btn" id="vmulti">🎞 Select video files</button></div>
+    <p>Dates for ancient practices are approximate, since many cultures developed them independently. The AI chat is a scripted demo, not a live model.</p>
+  </div>
+</section>
+</main>
+<footer>The History of Communication Technology · made with HTML, CSS &amp; JavaScript</footer>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="vfiles" accept="video/*" multiple hidden>
+<input type="file" id="vdir" webkitdirectory multiple hidden>
+<button id="up" aria-label="Back to top">↑</button>
+
+<script>
+/* ================= helpers ================= */
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---- audio (only starts after a click/tap) ---- */
+let AC=null, soundOn=true;
+function ac(){ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}} if(AC&&AC.state==="suspended")AC.resume(); return AC; }
+function tone(o){
+  if(!soundOn)return; const a=ac(); if(!a)return;
+  const {type="sine",f=440,f2,dur=.2,vol=.15,when=0,lp}=o, t=a.currentTime+when;
+  const osc=a.createOscillator(), g=a.createGain(); osc.type=type; osc.frequency.setValueAtTime(f,t);
+  if(f2)osc.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.03,dur/3));
+  g.gain.setValueAtTime(vol,t+Math.max(dur-.06,.04)); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  let n=osc; if(lp){const fl=a.createBiquadFilter(); fl.type="lowpass"; fl.frequency.value=lp; osc.connect(fl); n=fl;}
+  n.connect(g); g.connect(a.destination); osc.start(t); osc.stop(t+dur+.05);
+}
+$("#snd").addEventListener("click",e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?"🔊 Sound on":"🔇 Sound off";e.currentTarget.setAttribute("aria-pressed",soundOn)});
+
+/* ---- canvas + visibility loop ---- */
+function cv(st){const c=document.createElement("canvas");st.prepend(c);const o={c,ctx:c.getContext("2d"),W:0,H:0};const fit=()=>{o.W=c.width=st.clientWidth;o.H=c.height=st.clientHeight};fit();addEventListener("resize",fit);return o}
+function loop(el,fn){let vis=false,raf=0;const run=t=>{if(!vis)return;fn(t);raf=requestAnimationFrame(run)};
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){cancelAnimationFrame(raf);raf=requestAnimationFrame(run)}},{threshold:.05}).observe(el);}
+function visible(el){let v=false;new IntersectionObserver(es=>{v=es[0].isIntersecting},{threshold:.3}).observe(el);return()=>v}
+function ring(st,x,y,col){const r=document.createElement("i");r.className="ring";r.style.left=x+"px";r.style.top=y+"px";if(col)r.style.borderColor=col;st.appendChild(r);setTimeout(()=>r.remove(),1300)}
+function smokePuff(ctx,p,k,ember){const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+  if(ember){g.addColorStop(0,`rgba(255,160,70,${.4*k})`);g.addColorStop(1,"rgba(255,120,40,0)")}
+  else{g.addColorStop(0,`rgba(205,195,185,${(p.big?.3:.15)*k})`);g.addColorStop(1,"rgba(205,195,185,0)")}
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
+
+/* ================= SCENES ================= */
+function sceneSmoke(st){
+  const o=cv(st), parts=[]; let sent=0,ans=0;
+  st.insertAdjacentHTML("beforeend",'<div class="badge">Puffs sent <b class="a">0</b> · Answers <b class="b">0</b></div><div class="hint">Click anywhere to send a smoke signal — the far hill answers</div>');
+  const A=$(".a",st),B=$(".b",st);
+  const stars=Array.from({length:60},()=>[Math.random(),Math.random()*.6,Math.random()]);
+  const P=[()=>({x:o.W*.18,y:o.H*.8}),()=>({x:o.W*.84,y:o.H*.6})];
+  const burst=i=>{for(let k=0;k<6;k++)setTimeout(()=>{const p=P[i]();parts.push({x:p.x,y:p.y-14,r:13,vx:rnd(-.2,.2),vy:-1.1,l:0,m:250,big:1})},k*90)};
+  st.addEventListener("click",()=>{sent++;A.textContent=sent;tone({f:80,f2:50,dur:.2,vol:.1});burst(0);setTimeout(()=>{burst(1);ans++;B.textContent=ans},1300)});
+  let fr=0;
+  loop(st,t=>{const{ctx,W,H}=o;fr++;ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#05030c");sky.addColorStop(1,"#3a1a10");ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    stars.forEach(s=>{ctx.fillStyle=`rgba(255,255,255,${.3+.5*Math.abs(Math.sin(t/900+s[2]*9))})`;ctx.fillRect(s[0]*W,s[1]*H,1.6,1.6)});
+    ctx.fillStyle="#1a0e0c";ctx.beginPath();ctx.moveTo(W*.55,H);ctx.quadraticCurveTo(W*.8,H*.5,W,H*.62);ctx.lineTo(W,H);ctx.fill();
+    ctx.fillStyle="#0d0707";ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,H*.84);ctx.quadraticCurveTo(W*.2,H*.7,W*.5,H);ctx.fill();
+    P.forEach((f,i)=>{const p=f();const fl=8+Math.sin(t/90+i)*3;const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,fl*3);g.addColorStop(0,"rgba(255,200,90,.95)");g.addColorStop(.4,"rgba(255,100,20,.6)");g.addColorStop(1,"rgba(255,60,0,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,fl*3,0,7);ctx.fill()});
+    if(fr%7===0){const p=P[Math.random()<.7?0:1]();parts.push({x:p.x,y:p.y-8,r:7,vx:rnd(-.2,.2),vy:-.6,l:0,m:150})}
+    for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.l++;p.x+=p.vx+Math.sin(p.l/30)*.3;p.y+=p.vy;p.r+=.32;if(p.l>p.m){parts.splice(i,1);continue}smokePuff(ctx,p,1-p.l/p.m)}
+  });
+}
+
+function sceneDrums(st){
+  st.style.background="radial-gradient(circle at 50% 40%,#5a2810,#1c0c06)";
+  st.insertAdjacentHTML("beforeend",`<button class="drumbtn" aria-label="Hit the drum"><svg viewBox="0 0 200 200"><path d="M20 62 L36 162 Q100 192 164 162 L180 62Z" fill="#9b5a2c" stroke="#4b240e" stroke-width="4"/><path d="M36 70 L52 168M70 80 L78 176M100 84 V180M130 80 L122 176M164 70 L148 168" stroke="#e7c48d" stroke-width="3" fill="none"/><ellipse cx="100" cy="62" rx="80" ry="22" fill="#e6bd82" stroke="#4b240e" stroke-width="4"/></svg></button>
+  <div class="badge">Beats <b>0</b></div><div class="ctl"><button class="b" data-p="g">📣 “Gather” rhythm</button><button class="b" data-p="d">⚠️ “Danger” rhythm</button></div>`);
+  const btn=$(".drumbtn",st),bd=$(".badge b",st);let n=0;
+  const hit=()=>{n++;bd.textContent=n;btn.classList.remove("hit");void btn.offsetWidth;btn.classList.add("hit");tone({f:170,f2:55,dur:.38,vol:.5});const r=btn.getBoundingClientRect(),s=st.getBoundingClientRect();ring(st,r.left-s.left+r.width/2,r.top-s.top+r.height*.3)};
+  btn.addEventListener("click",hit);
+  const pat={g:[0,450,900,1350],d:[0,120,240,360,480,600,720,840]};
+  $$("[data-p]",st).forEach(b=>b.addEventListener("click",()=>pat[b.dataset.p].forEach(t=>setTimeout(hit,t))));
+  const hint=document.createElement("div");hint.className="hint";hint.style.bottom="58px";hint.textContent="Tap the drum — the patterns are illustrative examples";st.appendChild(hint);
+}
+
+function sceneHorns(st){
+  st.style.background="linear-gradient(#1d1008,#5a3a14 70%,#8a5a1c)";
+  st.insertAdjacentHTML("beforeend",`<div class="hornico" id="hn">📯</div><div class="meaning">Choose a call…</div><div class="ctl"><button class="b" data-c="0">Call 1 · short-short</button><button class="b" data-c="1">Call 2 · one long blast</button><button class="b" data-c="2">Call 3 · urgent</button></div>`);
+  const calls=[{n:"“Gather round!”",p:[[0,.3],[.45,.3]]},{n:"“Advance!”",p:[[0,1.2]]},{n:"“Danger — beware!”",p:[[0,.18],[.28,.18],[.56,.18],[.84,.5]]}];
+  const hn=$("#hn",st),mn=$(".meaning",st);
+  $$("[data-c]",st).forEach(b=>b.addEventListener("click",()=>{const c=calls[b.dataset.c];mn.textContent="Example meaning: "+c.n;
+    c.p.forEach(([s,d])=>{tone({type:"sawtooth",f:233,dur:d,vol:.22,when:s,lp:1100});tone({type:"sawtooth",f:235,dur:d,vol:.15,when:s,lp:1100});
+      setTimeout(()=>{hn.classList.add("blow");const r=hn.getBoundingClientRect(),q=st.getBoundingClientRect();for(let i=0;i<3;i++)setTimeout(()=>ring(st,r.left-q.left+r.width/2,r.top-q.top+r.height/2),i*200);setTimeout(()=>hn.classList.remove("blow"),d*1000)},s*1000)})}));
+}
+
+function sceneFlags(st){
+  st.style.background="linear-gradient(#9fd0f0,#e9f6ff 55%)";
+  const C={Red:"#e63946",White:"#f4f4f4",Blue:"#1d5fd1",Yellow:"#ffd23f",Black:"#161616",Green:"#2a9d4b"},names=Object.keys(C);
+  st.insertAdjacentHTML("beforeend",`<div class="sea"></div><svg viewBox="0 0 400 300" style="position:absolute;left:50%;top:6%;height:80%;transform:translateX(-50%)"><path d="M70 262 L330 262 L300 292 L100 292Z" fill="#4b2c14"/><rect x="196" y="20" width="8" height="244" fill="#3a2410"/>
+  ${[0,1,2].map(i=>`<g class="wv" style="animation-delay:${i*.3}s"><rect class="fa${i}" x="204" y="${34+i*62}" width="62" height="46"/><rect class="fb${i}" x="266" y="${34+i*62}" width="62" height="46"/></g>`).join("")}</svg>
+  <div class="badge">Message: <b class="rd">—</b></div><div class="ctl"><button class="b">🚩 Hoist a new signal</button></div>`);
+  const rd=$(".rd",st);
+  const set=()=>{const pick=[];for(let i=0;i<3;i++){const a=names[Math.floor(Math.random()*6)];let b=names[Math.floor(Math.random()*6)];if(b===a)b=names[(names.indexOf(a)+1)%6];$(".fa"+i,st).setAttribute("fill",C[a]);$(".fb"+i,st).setAttribute("fill",C[b]);pick.push(a+"/"+b)}rd.textContent=pick.join(" · ");tone({type:"triangle",f:520,dur:.12,vol:.1})};
+  $(".b",st).addEventListener("click",set);set();
+}
+
+function scenePigeons(st){
+  st.innerHTML=`<div class="sky"></div><div class="cloud" style="top:10%;animation-delay:-8s">☁️</div><div class="cloud" style="top:26%;animation-delay:-24s;font-size:2.4rem">☁️</div>
+  <div class="tower" style="left:5%">🏰</div><div class="tower" style="right:5%">🏠</div><div class="pig" id="pg">🕊️</div><div class="badge" id="msg">Ready to send a message</div>
+  <div class="ctl"><button class="b">✉️ Attach message &amp; release</button></div>`;
+  const pg=$("#pg",st),msg=$("#msg",st);let busy=false;
+  $(".b",st).addEventListener("click",()=>{if(busy)return;busy=true;msg.textContent="Pigeon in flight…";tone({type:"triangle",f:900,f2:1300,dur:.15,vol:.05});
+    const W=st.clientWidth,H=st.clientHeight,t0=performance.now(),D=4800;
+    const step=t=>{const k=Math.min((t-t0)/D,1);pg.style.left=(W*.12+(W*.76)*k)+"px";pg.style.top=(H*.62-Math.sin(k*Math.PI)*H*.34+Math.sin(k*28)*6)+"px";if(k<1)requestAnimationFrame(step);else{msg.textContent="✅ Message delivered!";pg.style.left="12%";pg.style.top="60%";busy=false;setTimeout(()=>{msg.textContent="Ready to send a message"},2200)}};requestAnimationFrame(step)});
+}
+
+function sceneWriting(st){
+  st.style.background="linear-gradient(135deg,#5a3d24,#2c1c10)";
+  st.innerHTML=`<div class="paper"><div class="ink"></div></div><div class="ctl"><input class="in-txt" maxlength="48" value="Let this message outlive me" aria-label="Your message"><button class="b">Write it ✒️</button></div>`;
+  const ink=$(".ink",st),pen=document.createElement("span");pen.className="pen";pen.textContent="✒️";let iv=0;
+  const go=()=>{const t=$("input",st).value||" ";clearInterval(iv);let i=0;iv=setInterval(()=>{ink.textContent=t.slice(0,++i);ink.appendChild(pen);if(i>=t.length){clearInterval(iv);setTimeout(()=>pen.remove(),700)}},85)};
+  $(".b",st).addEventListener("click",go);$("input",st).addEventListener("keydown",e=>{if(e.key==="Enter")go()});go();
+}
+
+function scenePostal(st){
+  st.innerHTML=`<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><rect width="800" height="360" fill="#234d34"/><path d="M0 300 Q200 240 400 300 T800 270 V360 H0Z" fill="#1b3f2a"/><path class="rt" d="M70 270 C210 90 330 330 430 170 S650 80 735 205" fill="none" stroke="#e8d7a8" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/><g class="tw"></g><text class="env" font-size="34" text-anchor="middle">✉️</text></svg>
+  <div class="badge">Relay stops <b>0</b>/4</div><div class="ctl"><button class="b">✉️ Send a letter</button></div>`;
+  const rt=$(".rt",st),L=rt.getTotalLength(),tw=$(".tw",st),env=$(".env",st),bd=$(".badge b",st),labs=["Sender","Relay post","Relay post","Receiver"],ic=["🏡","🐴","🐴","🏛️"];
+  const pts=[0,1/3,2/3,1].map(f=>rt.getPointAtLength(L*f));
+  pts.forEach((p,i)=>tw.insertAdjacentHTML("beforeend",`<g><circle class="c${i}" cx="${p.x}" cy="${p.y}" r="20" fill="#14301f" stroke="#e2b04a" stroke-width="3"/><text x="${p.x}" y="${p.y+7}" font-size="20" text-anchor="middle">${ic[i]}</text><text x="${p.x}" y="${p.y+42}" font-size="14" fill="#f1ead6" text-anchor="middle">${labs[i]}</text></g>`));
+  const home=()=>{env.setAttribute("x",pts[0].x);env.setAttribute("y",pts[0].y-28)};home();let busy=false;
+  $(".b",st).addEventListener("click",()=>{if(busy)return;busy=true;let n=0;bd.textContent=0;$$("circle",tw).forEach(c=>c.setAttribute("fill","#14301f"));const t0=performance.now(),D=6500;
+    const step=t=>{const k=Math.min((t-t0)/D,1),p=rt.getPointAtLength(L*k);env.setAttribute("x",p.x);env.setAttribute("y",p.y-24);
+      pts.forEach((q,i)=>{if(k>=i/3-.001&&i+1>n){n=i+1;bd.textContent=n;$(".c"+i,st).setAttribute("fill","#e2b04a");tone({type:"triangle",f:600+i*120,dur:.12,vol:.08})}});
+      if(k<1)requestAnimationFrame(step);else busy=false};requestAnimationFrame(step)});
+}
+
+function sceneTelegraph(st){
+  st.style.background="radial-gradient(circle at 50% 60%,#2b2414,#0d0a04)";
+  st.innerHTML=`<div class="tape"><small>MORSE</small><span class="mo">&nbsp;</span><small style="margin-top:.3rem">DECODED</small><span class="dc">&nbsp;</span></div>
+  <button class="key" aria-label="Morse key: press and hold, or use the space bar">HOLD ME<br>or SPACE</button>
+  <div class="ctl"><button class="b" data-a="sos">▶ Demo: SOS</button><button class="b" data-a="hi">▶ Demo: HI</button><button class="b" data-a="clr">Clear</button></div><div class="hint" style="bottom:56px">Short press = dot · long press = dash. Pause to finish a letter.</div>`;
+  const M={".-":"A","-...":"B","-.-.":"C","-..":"D",".":"E","..-.":"F","--.":"G","....":"H","..":"I",".---":"J","-.-":"K",".-..":"L","--":"M","-.":"N","---":"O",".--.":"P","--.-":"Q",".-.":"R","...":"S","-":"T","..-":"U","...-":"V",".--":"W","-..-":"X","-.--":"Y","--..":"Z"};
+  const mo=$(".mo",st),dc=$(".dc",st),key=$(".key",st),vis=visible(st);let cur="",mt="",tx="",t0=0,tm=0,tm2=0,mon=null,down=false;
+  const draw=()=>{mo.textContent=(mt+cur)||"\u00a0";dc.textContent=tx||"\u00a0"};
+  const commit=()=>{if(!cur)return;tx+=M[cur]||"?";mt+=cur+" ";cur="";draw()};
+  const bOn=()=>{if(!soundOn)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.frequency.value=620;g.gain.value=.12;o.connect(g);g.connect(a.destination);o.start();mon=o};
+  const bOff=()=>{if(mon){try{mon.stop()}catch(e){}mon=null}};
+  const dn=()=>{if(down)return;down=true;key.classList.add("dn");clearTimeout(tm);clearTimeout(tm2);t0=performance.now();bOn()};
+  const up=()=>{if(!down)return;down=false;key.classList.remove("dn");bOff();cur+=(performance.now()-t0<230?".":"-");draw();tm=setTimeout(commit,750);tm2=setTimeout(()=>{if(tx&&!tx.endsWith(" ")){tx+=" ";mt+="/ ";draw()}},2000)};
+  key.addEventListener("mousedown",dn);addEventListener("mouseup",up);key.addEventListener("touchstart",e=>{e.preventDefault();dn()});key.addEventListener("touchend",up);
+  addEventListener("keydown",e=>{if(e.code==="Space"&&vis()&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)){e.preventDefault();if(!e.repeat)dn()}});
+  addEventListener("keyup",e=>{if(e.code==="Space"&&vis())up()});
+  const demo=async s=>{for(const ch of s){if(ch==="/"){await wait(500);continue}dn();await wait(ch==="."?110:340);up();await wait(150)}};
+  $$("[data-a]",st).forEach(b=>b.addEventListener("click",async()=>{const a=b.dataset.a;if(a==="clr"){cur=mt=tx="";draw();return}cur=mt=tx="";draw();await demo(a==="sos"?"...":"");if(a==="sos"){await wait(850);await demo("---");await wait(850);await demo("...")}else{await demo("....");await wait(850);await demo("..")}}));
+}
+
+function scenePhone(st){
+  st.style.background="radial-gradient(circle at 50% 70%,#1c4a4f,#071518)";
+  st.innerHTML=`<div class="phone" id="ph">☎️</div><div class="say"></div><div class="ctl"><button class="b">📞 Make the call</button></div>`;
+  const ph=$("#ph",st),say=$(".say",st);let busy=false;
+  $(".b",st).addEventListener("click",async()=>{if(busy)return;busy=true;say.innerHTML="";ph.classList.add("ringing");
+    for(let i=0;i<3;i++){tone({type:"sine",f:440,dur:.35,vol:.15,when:i*.8});tone({type:"sine",f:480,dur:.35,vol:.15,when:i*.8})}await wait(2400);ph.classList.remove("ringing");
+    const L=["📞 Click… “Hello?”","🗣️ “Mr. Watson, come here — I want to see you.”","ℹ️ Alexander Graham Bell, 1876 — often cited as the first sentence spoken over a telephone."];
+    for(const l of L){say.insertAdjacentHTML("beforeend","<div>"+esc(l)+"</div>");await wait(1400)}busy=false});
+}
+
+function sceneRadio(st){
+  st.style.background="radial-gradient(circle at 50% 30%,#4a2c14,#140a04)";
+  const o=cv(st),S=[{f:90.5,n:"📰 News bulletin: “Rain expected this evening.”",hz:330},{f:94.1,n:"🎵 Music: a melody drifts through the air.",hz:440},{f:99.7,n:"🚨 Emergency alert: stay tuned for safety updates.",hz:520},{f:104.3,n:"📚 Learning hour: today's lesson begins.",hz:392}];
+  st.insertAdjacentHTML("beforeend",`<div class="stat">Static…</div><div class="dial"><input type="range" min="88" max="108" step="0.1" value="88" aria-label="Radio tuning"><div class="lab"><span class="fq">88.0 MHz</span><button class="b">🔊 Power on audio</button></div></div>`);
+  const sl=$("input",st),fq=$(".fq",st),sb=$(".stat",st),pb=$(".b",st);let sig=0,au=null;
+  const calc=()=>{const f=+sl.value;let best=null,d=9;S.forEach(s=>{const x=Math.abs(s.f-f);if(x<d){d=x;best=s}});sig=Math.max(0,1-d/.9);fq.textContent=f.toFixed(1)+" MHz";sb.textContent=sig>.75?best.n:(sig>.3?"…signal getting stronger…":"Static…");if(au){au.g.gain.setTargetAtTime((1-sig)*.07,AC.currentTime,.05);au.og.gain.setTargetAtTime(sig>.5?sig*.05:0,AC.currentTime,.05);if(sig>.3)au.o.frequency.value=best.hz}};
+  sl.addEventListener("input",calc);calc();
+  pb.addEventListener("click",()=>{if(au){au.s.stop();au.o.stop();au=null;pb.textContent="🔊 Power on audio";return}const a=ac();if(!a||!soundOn)return;const len=a.sampleRate*2,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=buf;s.loop=true;const g=a.createGain();g.gain.value=0;s.connect(g);g.connect(a.destination);const os=a.createOscillator();os.type="triangle";const og=a.createGain();og.gain.value=0;os.connect(og);og.connect(a.destination);s.start();os.start();au={s,g,o:os,og};pb.textContent="🔇 Power off audio";calc()});
+  loop(st,t=>{const{ctx,W,H}=o;ctx.clearRect(0,0,W,H);ctx.strokeStyle=`rgba(255,179,71,${.5+sig*.5})`;ctx.lineWidth=2.4;ctx.shadowColor="#ffb347";ctx.shadowBlur=10*sig;ctx.beginPath();
+    for(let x=0;x<=W;x+=3){const y=H*.52+Math.sin(x*.035+t/140)*70*sig*Math.sin(x*.004+t/900)+(Math.random()-.5)*110*(1-sig);x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.shadowBlur=0});
+}
+
+function sceneTV(st){
+  st.style.background="radial-gradient(circle,#3a3a44,#0a0a0e)";
+  st.insertAdjacentHTML("beforeend",`<div class="crt"><div class="scr"><canvas width="320" height="240" style="width:100%;height:100%;display:block"></canvas></div></div><div class="ctl"><button class="b" data-c="0">CH 1 · Test card</button><button class="b" data-c="1">CH 2 · News</button><button class="b" data-c="2">CH 3 · Cartoon</button><button class="b" data-c="3">CH 4 · Static</button></div>`);
+  const c=$("canvas",st),x=c.getContext("2d");let ch=0,flash=0;
+  $$("[data-c]",st).forEach(b=>b.addEventListener("click",()=>{ch=+b.dataset.c;flash=14;tone({type:"square",f:90,dur:.08,vol:.04})}));
+  const bars=["#fff","#ff0","#0ff","#0f0","#f0f","#f00","#00f"];
+  const stat=()=>{for(let i=0;i<320;i+=4)for(let j=0;j<240;j+=4){const v=Math.random()*255|0;x.fillStyle=`rgb(${v},${v},${v})`;x.fillRect(i,j,4,4)}};
+  loop(st,t=>{if(flash>0){flash--;stat();return}
+    if(ch===0){bars.forEach((cl,i)=>{x.fillStyle=cl;x.fillRect(i*46,0,46,170)});for(let i=0;i<7;i++){x.fillStyle=i%2?"#111":"#fff";x.fillRect(i*46,170,46,30)}x.fillStyle="#111";x.fillRect(0,200,320,40);x.fillStyle="#fff";x.font="bold 16px monospace";x.fillText("TEST CARD · STAND BY",54,226)}
+    else if(ch===1){x.fillStyle="#0a2a6a";x.fillRect(0,0,320,240);x.fillStyle="#8fb1ff";x.beginPath();x.arc(160,95,36,0,7);x.fill();x.fillStyle="#1d3f8c";x.fillRect(110,130,100,70);x.fillStyle="#d00";x.fillRect(12,12,52,20);x.fillStyle="#fff";x.font="bold 14px monospace";x.fillText("LIVE",20,27);x.fillStyle="#fff";x.fillRect(0,204,320,36);x.fillStyle="#0a2a6a";x.font="bold 14px monospace";const m="  BREAKING: the world comes to your living room · news · weather · events live  ";const off=(t/22)%(m.length*9);x.fillText(m+m,-off,227)}
+    else if(ch===2){x.fillStyle="#ffe45e";x.fillRect(0,0,320,240);x.fillStyle="#58c27d";x.fillRect(0,180,320,60);const b=Math.abs(Math.sin(t/420));const by=170-b*120,bx=60+((t/9)%200);x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.ellipse(bx,186,24-b*8,6,0,0,7);x.fill();x.fillStyle="#ff3d7f";x.beginPath();x.arc(bx,by,22,0,7);x.fill();x.fillStyle="#fff";x.fillRect(bx-8,by-8,6,6)}
+    else stat();
+  });
+}
+
+function sceneNet(st){
+  const o=cv(st);st.insertAdjacentHTML("beforeend",'<div class="badge">Nodes <b class="n">0</b> · Packets delivered <b class="d">0</b></div><div class="hint">Click to add a computer to the network</div>');
+  const N=[],E=[],K=[];let dl=0;
+  const add=(x,y)=>{const n={x,y,vx:rnd(-.2,.2),vy:rnd(-.2,.2)};const ds=N.map((m,i)=>({i,d:Math.hypot(m.x-x,m.y-y)})).sort((a,b)=>a.d-b.d).slice(0,2);N.push(n);ds.forEach(d=>E.push([N.length-1,d.i]));$(".n",st).textContent=N.length};
+  for(let i=0;i<14;i++)add(rnd(40,o.W-40),rnd(50,o.H-50));
+  st.addEventListener("click",e=>{if(N.length>70)return;const r=st.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top);tone({type:"square",f:880,dur:.05,vol:.03})});
+  loop(st,t=>{const{ctx,W,H}=o;ctx.fillStyle="rgba(2,11,6,.92)";ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle="rgba(44,255,122,.07)";for(let i=0;i<W;i+=40){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke()}for(let j=0;j<H;j+=40){ctx.beginPath();ctx.moveTo(0,j);ctx.lineTo(W,j);ctx.stroke()}
+    N.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<20||n.x>W-20)n.vx*=-1;if(n.y<20||n.y>H-20)n.vy*=-1});
+    ctx.strokeStyle="rgba(44,255,122,.4)";ctx.lineWidth=1;E.forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(N[a].x,N[a].y);ctx.lineTo(N[b].x,N[b].y);ctx.stroke()});
+    if(Math.random()<.2&&E.length)K.push({e:Math.floor(Math.random()*E.length),t:0,r:Math.random()<.5});
+    for(let i=K.length-1;i>=0;i--){const p=K[i];p.t+=.014;if(p.t>=1){K.splice(i,1);dl++;$(".d",st).textContent=dl;continue}const[a,b]=E[p.e],A=p.r?N[b]:N[a],B=p.r?N[a]:N[b];const x=A.x+(B.x-A.x)*p.t,y=A.y+(B.y-A.y)*p.t;ctx.fillStyle="#fff";ctx.shadowColor="#2cff7a";ctx.shadowBlur=12;ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();ctx.shadowBlur=0}
+    N.forEach(n=>{ctx.fillStyle="#2cff7a";ctx.beginPath();ctx.arc(n.x,n.y,4,0,7);ctx.fill()});
+  });
+}
+
+function sceneMobile(st){
+  st.style.background="radial-gradient(circle at 30% 40%,#26307a,#0a0a24)";
+  st.insertAdjacentHTML("beforeend",`<div class="phn"><div class="top"><span>9:41</span><span class="bars"><i></i><i></i><i></i><i></i></span><span>🔋</span></div><div class="msgs"></div></div>
+  <div class="side"><button class="b" data-m="0">📞 Call</button><button class="b" data-m="1">💬 Text</button><button class="b" data-m="2">📷 Photo</button><button class="b" data-m="3">🌐 Browse</button></div><div class="hint">Portable calls first — then texts, photos and the internet</div>`);
+  const ms=$(".msgs",st);
+  const M=[["📞 Calling… connected ✓",0],["Hey! On my way 🙂 ✓✓",0],["📷 Photo sent",0],["🌐 Page loaded in 2s",1]];
+  $$("[data-m]",st).forEach(b=>b.addEventListener("click",()=>{const [t,r]=M[b.dataset.m];ms.insertAdjacentHTML("beforeend",`<div class="${r?"r":""}">${t}</div>`);while(ms.children.length>7)ms.firstChild.remove();tone({type:"triangle",f:700,f2:900,dur:.1,vol:.08})}));
+}
+
+function sceneSocial(st){
+  st.style.background="linear-gradient(135deg,#3a1560,#a1286b)";
+  st.insertAdjacentHTML("beforeend",'<div class="feed"></div><div class="badge">Reactions <b>0</b></div><div class="hint">Tap anywhere to send reactions</div>');
+  const feed=$(".feed",st),bd=$(".badge b",st),cols=["#ff5ca8","#7c5cff","#00b7ff","#ff8a3d","#2fbf71"],T=["Just landed! ✈️","Look at this sunset 🌅","Anyone up for a study group? 📚","Going live in 5 minutes 🎥","Happy birthday! 🎉","Sharing my notes — check the link 📝","Good morning, everyone ☀️","This song though 🎶"];let n=0,fr=0;
+  st.addEventListener("click",e=>{const r=st.getBoundingClientRect(),s=document.createElement("span");s.className="fl";s.textContent=["❤️","😂","👍","🔥","😮"][Math.floor(Math.random()*5)];s.style.left=(e.clientX-r.left-14)+"px";s.style.top=(e.clientY-r.top-14)+"px";st.appendChild(s);setTimeout(()=>s.remove(),2300);n++;bd.textContent=n;tone({type:"sine",f:660,f2:990,dur:.1,vol:.06})});
+  const post=()=>{feed.insertAdjacentHTML("beforeend",`<div style="background:${cols[Math.floor(Math.random()*cols.length)]}">${T[Math.floor(Math.random()*T.length)]}</div>`);while(feed.children.length>5)feed.firstChild.remove()};post();
+  loop(st,()=>{fr++;if(fr%100===0)post()});
+}
+
+function sceneAI(st){
+  st.style.background="radial-gradient(circle at 20% 20%,#12385a,#02020a 60%),radial-gradient(circle at 80% 80%,#4a0f6a,transparent 50%)";
+  st.insertAdjacentHTML("beforeend",`<div class="chatw"><div class="h">● AI assistant — scripted demo</div><div class="m"><div class="a">Hi! Ask me something, or tap a prompt below.</div></div><div class="c"><button class="b" data-q="0">Translate to Filipino</button><button class="b" data-q="1">Summarize the timeline</button><button class="b" data-q="2">Explain smoke signals</button><input placeholder="Type a message…" aria-label="Message"></div></div>`);
+  const m=$(".m",st),inp=$("input",st);
+  const Q=[["Translate “Good morning, teacher!” into Filipino.","“Magandang umaga po, guro!” — the word “po” adds politeness and respect."],["Summarize this timeline in one sentence.","People moved from signals you could see and hear, to messages carried by hand, to wires and waves, and finally to networks and tools that can talk back."],["Explain smoke signals to a 10-year-old.","Imagine a text message made of puffs. One pattern could mean “Come here!” and another “Be careful!” — and the whole hill could read it from far away."]];
+  let busy=false;
+  const ask=async(q,a)=>{if(busy)return;busy=true;m.insertAdjacentHTML("beforeend",`<div class="u">${esc(q)}</div>`);const d=document.createElement("div");d.className="a";d.textContent="…";m.appendChild(d);m.scrollTop=1e9;await wait(900);d.textContent="";for(const ch of a){d.textContent+=ch;m.scrollTop=1e9;await wait(18)}busy=false};
+  $$("[data-q]",st).forEach(b=>b.addEventListener("click",()=>ask(...Q[b.dataset.q])));
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&inp.value.trim()){const v=inp.value;inp.value="";ask(v,"A real AI tool would answer that live. This page uses pre-written replies, so try one of the prompts above.")}});
+}
+
+/* ================= data ================= */
+const SCENES=[
+{id:"smoke",ic:"🔥",n:"Smoke and Fire Signals",when:"Ancient times",reach:"Reach: hill to hill, within sight",tx:"Used to send simple messages across distant locations. People relied on visible smoke or fire to warn others, announce important events, or communicate when direct contact was impossible.",q:"smoke signals history of communication",b:sceneSmoke},
+{id:"drums",ic:"🥁",n:"Drum Communication",when:"Ancient times",reach:"Reach: across a valley, even through forest",tx:"Used rhythmic sounds to send messages within communities. Different beats could signal danger, call people to gather, or communicate important announcements over distances.",q:"talking drums communication history",b:sceneDrums},
+{id:"horns",ic:"📯",n:"Horn and Trumpet Signals",when:"Ancient times onward",reach:"Reach: as far as a loud blast carries",tx:"Used loud sounds to communicate commands, warnings, and announcements. They were commonly used in military activities, ceremonies, and gatherings where people needed to hear signals from afar.",q:"horn trumpet signals military history",b:sceneHorns},
+{id:"flags",ic:"🚩",n:"Signal Flags",when:"Naval and military use over the centuries",reach:"Reach: ship to ship, as far as you can see",tx:"Used flags with specific colors, positions, or combinations to communicate messages. They were especially useful for ships and military forces to exchange information when voice communication was not possible.",q:"signal flags maritime communication history",b:sceneFlags},
+{id:"pigeons",ic:"🕊️",n:"Carrier Pigeons",when:"Ancient times to the 20th century",reach:"Reach: hundreds of kilometres, by wing",tx:"Used trained pigeons to carry written messages from one location to another. They provided a way to send information across distances, especially during wars and emergencies.",q:"carrier pigeons messages history",b:scenePigeons},
+{id:"writing",ic:"📜",n:"Written Communication",when:"From about 3200 BCE",reach:"Reach: across time itself",tx:"Allowed people to record and share information through symbols, letters, manuscripts, and documents. It helped preserve knowledge, history, laws, and ideas for future generations.",q:"history of writing systems",b:sceneWriting},
+{id:"postal",ic:"✉️",n:"Postal System",when:"Ancient empires to modern times",reach:"Reach: across empires and continents",tx:"Organized the delivery of letters, documents, and other written messages through messengers and established postal networks. It made communication between distant people and communities more reliable.",q:"history of the postal system",b:scenePostal},
+{id:"telegraph",ic:"📟",n:"Telegraph",when:"1830s–1840s",reach:"Reach: city to city, in minutes",tx:"Used electrical signals to transmit coded messages through wires. With systems such as Morse code, messages could travel much faster than traditional messengers.",q:"telegraph and morse code history",b:sceneTelegraph},
+{id:"telephone",ic:"☎️",n:"Telephone",when:"1870s",reach:"Reach: a live voice, over a wire",tx:"Made it possible for people to communicate through voice over electrical lines. It allowed conversations to happen in real time without the need to write and send messages.",q:"invention of the telephone history",b:scenePhone},
+{id:"radio",ic:"📻",n:"Radio Communication",when:"1890s–1920s",reach:"Reach: whole regions, no wires",tx:"Allowed information to travel wirelessly through electromagnetic waves. It made broadcasting news, music, announcements, and emergency information possible across wide areas.",q:"history of radio communication",b:sceneRadio},
+{id:"tv",ic:"📺",n:"Television",when:"1920s–1950s",reach:"Reach: millions of living rooms at once",tx:"Transmitted images and sound, allowing people to watch news, educational programs, entertainment, and important events from different locations.",q:"history of television",b:sceneTV},
+{id:"internet",ic:"🌐",n:"Computers and the Internet",when:"1960s–1990s",reach:"Reach: anyone, anywhere online",tx:"Changed communication into digital information exchange. People could send emails, access information, share files, and connect with others worldwide through online networks.",q:"history of the internet and computers",b:sceneNet},
+{id:"mobile",ic:"📱",n:"Mobile Phones",when:"1970s–2000s",reach:"Reach: in your pocket",tx:"Made communication portable by allowing people to make calls and send messages without being connected to fixed telephone lines. Later developments introduced internet access and multimedia features.",q:"history of mobile phones",b:sceneMobile},
+{id:"social",ic:"💬",n:"Social Media and Instant Messaging",when:"2000s–today",reach:"Reach: real time, to the whole world",tx:"Enabled people to communicate in real time, share photos and videos, participate in online communities, and interact with others across the world.",q:"history of social media",b:sceneSocial},
+{id:"ai",ic:"🤖",n:"Artificial Intelligence Communication",when:"2020s–today",reach:"Reach: ask anything, in any language",tx:"Introduced intelligent tools that can understand prompts, generate responses, translate languages, summarize information, and assist people in communicating and completing tasks.",q:"how AI language models work explained",b:sceneAI}
+];
+const ERA={0:["Age of Signals","Messages you could see and hear"],4:["Age of Messengers & Paper","Messages carried by hand and held in symbols"],7:["Age of Wires","Electricity turns distance into seconds"],9:["Age of Airwaves & Screens","Messages fly through the air"],11:["Age of Data & Intelligence","Information goes digital, then starts to answer back"]};
+const EXTRA={
+smoke:{alias:["smoke","fire"],fact:"Beacon towers along parts of the Great Wall of China were used to pass warnings with smoke and fire."},
+drums:{alias:["drum","drums"],fact:"West African talking drums can imitate the rise and fall of tonal languages, so a drum can almost 'speak' words."},
+horns:{alias:["horn","horns","trumpet","trumpets"],fact:"The Roman army used horns such as the cornu and buccina to relay commands on the march and in battle."},
+flags:{alias:["flag","flags"],fact:"At Trafalgar in 1805, Admiral Nelson sent 'England expects that every man will do his duty' with signal flags."},
+pigeons:{alias:["pigeon","pigeons"],fact:"In World War I, pigeons carried messages across battle lines; one named Cher Ami is credited with helping save a trapped battalion in 1918."},
+writing:{alias:["writing","written","write"],fact:"One of the earliest known writing systems, Sumerian cuneiform, was pressed into clay tablets over 5,000 years ago."},
+postal:{alias:["postal","post","mail"],fact:"The Pony Express (1860–1861) used relay riders and stations to carry mail across the western United States in about ten days."},
+telegraph:{alias:["telegraph","morse"],fact:"In 1844, Samuel Morse sent 'What hath God wrought' by telegraph from Washington to Baltimore."},
+telephone:{alias:["telephone","landline"],fact:"Alexander Graham Bell received the first US patent for the telephone in 1876."},
+radio:{alias:["radio"],fact:"In 1901, Guglielmo Marconi reported receiving a radio signal sent across the Atlantic Ocean."},
+tv:{alias:["tv","television"],fact:"Hundreds of millions of people watched the 1969 Moon landing live on television."},
+internet:{alias:["internet","computer","computers"],fact:"The first message sent over ARPANET in 1969 was meant to be 'LOGIN', but the system crashed after the letters 'LO'."},
+mobile:{alias:["mobile","cell","cellphone","smartphone"],fact:"The first handheld mobile phone call was made in 1973 by Martin Cooper of Motorola."},
+social:{alias:["social","media","messaging","instant"],fact:"The first text message (SMS) was sent in 1992 and read 'Merry Christmas'."},
+ai:{alias:["ai","artificial","intelligence"],fact:"ELIZA, a 1960s chatbot, imitated a therapist using simple pattern matching, and many people felt it understood them."}
+};
+SCENES.forEach((s,i)=>{Object.assign(s,EXTRA[s.id]);s.base=String(i+1).padStart(2,"0")+"-"+s.id});
+
+/* ---- your own videos ---- */
+const PICKED={};                       // scene id -> object URL of a file you chose
+const EXTS=["mp4","webm","mov","m4v","ogv"];
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3600)}
+function sceneFor(name){
+  const tok=name.replace(/\.[^.]+$/,"").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  if(tok.length&&/^\d+$/.test(tok[0])){const n=parseInt(tok[0],10);if(n>=1&&n<=SCENES.length)return SCENES[n-1]}
+  return SCENES.find(s=>s.alias.some(a=>tok.includes(a)))||null;
+}
+const isVid=f=>(f.type||"").startsWith("video/")||/\.(mp4|webm|mov|m4v|ogv)$/i.test(f.name);
+function loadFiles(list){
+  let ok=0;const miss=[];
+  [...list].filter(isVid).forEach(f=>{const s=sceneFor(f.name);if(!s){miss.push(f.name);return}
+    if(PICKED[s.id])URL.revokeObjectURL(PICKED[s.id]);PICKED[s.id]=URL.createObjectURL(f);renderVideo(s);ok++});
+  toast(ok?`Loaded ${ok} video${ok>1?"s":""}`+(miss.length?` · couldn't match ${miss.length} (start the name with 01–15 or add a keyword)`:""):"No matching videos found. Start file names with 01–15 or include a keyword like drum or radio.");
+}
+function renderVideo(s){
+  const root=$("#"+s.id),fr=$(".frame",root),act=$(".vact",root);fr.innerHTML="";act.innerHTML="";
+  const mk=src=>{const v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.setAttribute("aria-label",s.n+" video");v.src=src;fr.appendChild(v);return v};
+  const addChange=()=>{const b=document.createElement("button");b.className="mini";b.type="button";b.textContent="Change";b.onclick=()=>{delete PICKED[s.id];slot()};act.appendChild(b)};
+  const slot=()=>{
+    fr.innerHTML=`<div class="slot"><div class="reel" aria-hidden="true">🎞️</div><strong>${esc(s.n)}</strong><span>Save your video as <code>videos/${s.base}.mp4</code> next to this page</span><label class="mini">Choose video file<input type="file" accept="video/*"></label><span class="dim">or drag &amp; drop a video here</span></div>`;
+    $("input",fr).onchange=e=>{const f=e.target.files[0];if(!f)return;PICKED[s.id]=URL.createObjectURL(f);renderVideo(s)};
+  };
+  fr.ondragover=e=>{e.preventDefault();fr.classList.add("drag")};
+  fr.ondragleave=()=>fr.classList.remove("drag");
+  fr.ondrop=e=>{e.preventDefault();fr.classList.remove("drag");const f=[...e.dataTransfer.files].find(isVid);if(f){PICKED[s.id]=URL.createObjectURL(f);renderVideo(s)}};
+  if(PICKED[s.id]){mk(PICKED[s.id]);addChange();return}
+  let k=0;const v=mk("videos/"+s.base+"."+EXTS[0]);
+  v.addEventListener("error",()=>{k++;if(k<EXTS.length){v.src="videos/"+s.base+"."+EXTS[k];v.load()}else slot()});
+}
+/* load buttons */
+$("#vload").onclick=$("#vmulti").onclick=()=>$("#vfiles").click();
+$("#vfolder").onclick=()=>$("#vdir").click();
+$("#vfiles").onchange=e=>{loadFiles(e.target.files);e.target.value=""};
+$("#vdir").onchange=e=>{loadFiles(e.target.files);e.target.value=""};
+$("#fn").innerHTML=SCENES.map(s=>`<li><code>${s.base}.mp4</code></li>`).join("");
+addEventListener("dragover",e=>e.preventDefault());
+addEventListener("drop",e=>{if(e.defaultPrevented)return;e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)loadFiles(e.dataTransfer.files)});
+
+/* ---- build page ---- */
+const host=$("#scenes"),rail=$("#rail"),ribbon=$("#ribbon");
+SCENES.forEach((s,i)=>{
+  const n=String(i+1).padStart(2,"0");
+  const sec=document.createElement("section");sec.className="scene s-"+s.id;sec.id=s.id;sec.dataset.i=i;
+  sec.innerHTML=`<div class="wrapS">${ERA[i]?`<div class="era reveal"><span>${ERA[i][0]}</span><small>${ERA[i][1]}</small></div>`:""}<div class="ghost" aria-hidden="true">${n}</div><div class="stage reveal" aria-label="Interactive: ${esc(s.n)}"></div>
+  <div class="row2"><div class="reveal"><div class="num">Milestone ${n} of ${SCENES.length}</div><h2>${s.ic} ${esc(s.n)}</h2><div class="when">${esc(s.when)}</div><p class="tx">${esc(s.tx)}</p><span class="reach">${esc(s.reach.replace("Reach: ",""))}</span><div><button class="b fact" type="button" aria-expanded="false">💡 Did you know?</button></div><p class="factx" hidden>${esc(s.fact)}</p></div>
+  <div class="video reveal"><div class="vhead"><span>🎞 Video · ${esc(s.n)}</span><span class="vact"></span></div><div class="frame"></div></div></div></div>`;
+  host.appendChild(sec);
+  s.b($(".stage",sec));renderVideo(s);const fb=$(".fact",sec),fx=$(".factx",sec);fb.onclick=()=>{fx.hidden=!fx.hidden;fb.setAttribute("aria-expanded",!fx.hidden);fb.textContent=fx.hidden?"💡 Did you know?":"💡 Hide"};
+  rail.insertAdjacentHTML("beforeend",`<a href="#${s.id}" data-l="${esc(s.n)}" aria-label="${esc(s.n)}"></a>`);
+  const hue=25+i/(SCENES.length-1)*165;
+  ribbon.insertAdjacentHTML("beforeend",`<a href="#${s.id}" title="${esc(s.n)}" style="border-color:hsl(${hue},90%,60%);box-shadow:0 0 14px hsla(${hue},90%,60%,.45)">${s.ic}</a>`);
+});
+
+/* ---- reveal, current scene, progress ---- */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}}),{threshold:.12});
+$$(".reveal").forEach(e=>rio.observe(e));
+const dots=$$("a",rail),now=$("#now"),root=document.documentElement;
+function setCur(i){dots.forEach((d,k)=>d.classList.toggle("on",k===i));const s=SCENES[i];now.innerHTML=`${s.ic} <em>${esc(s.n)}</em> · ${esc(s.reach)}`;
+  const cs=getComputedStyle($("#"+s.id));root.style.setProperty("--accent",cs.getPropertyValue("--accent"))}
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setCur(+e.target.dataset.i)}),{rootMargin:"-45% 0px -50% 0px"});
+$$(".scene").forEach(e=>cio.observe(e));
+new IntersectionObserver(es=>{if(es[0].isIntersecting){now.innerHTML="Scroll to travel through time ↓";dots.forEach(d=>d.classList.remove("on"));root.style.setProperty("--accent","#ff8a3d")}},{rootMargin:"-45% 0px -50% 0px"}).observe($("#home"));
+const bar=$("#bar"),up=$("#up");
+addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%";up.classList.toggle("on",scrollY>700)},{passive:true});
+up.onclick=()=>scrollTo({top:0});
+
+/* ---- hero smoke (click to add more) ---- */
+(function(){const c=$("#hc"),x=c.getContext("2d"),P=[];let W,H,fr=0;const fit=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};fit();addEventListener("resize",fit);
+  const spawn=(px,py,big)=>P.push({x:px,y:py,r:big?30:16,vx:rnd(-.5,.5),vy:-rnd(.6,1.5),l:0,m:rnd(240,420),big:big,e:Math.random()<.12});
+  c.parentElement.addEventListener("click",e=>{const r=c.getBoundingClientRect();for(let i=0;i<10;i++)spawn(e.clientX-r.left+rnd(-20,20),e.clientY-r.top+rnd(-10,10),1)});
+  loop(c,()=>{x.clearRect(0,0,W,H);fr++;if(P.length<150&&fr%2===0)spawn(W*rnd(.4,.6),H+10,0);
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.l++;p.x+=p.vx+Math.sin(p.l/40)*.4;p.y+=p.vy;p.r+=.3;if(p.l>p.m){P.splice(i,1);continue}smokePuff(x,p,1-p.l/p.m,p.e)}});
+})();
+
+/* ---- message race ---- */
+(function(){
+  const R=[["🚶","Walking messenger","about a month",7900],["🐴","Horse relay","3–4 days",6800],["🕊️","Carrier pigeon","about a day",6200],["📟","Telegraph","minutes",3550],["📱","Internet / mobile","seconds",800]];
+  const box=$("#lanes");
+  box.innerHTML=R.map(r=>`<div class="lane"><span>${r[0]} ${r[1]}</span><div class="trk"><span class="run">${r[0]}</span></div><span class="tm"></span></div>`).join("");
+  const lanes=$$(".lane",box);let busy=false;
+  const reset=()=>lanes.forEach(l=>{const r=$(".run",l);r.style.transition="none";r.style.left="4px";$(".tm",l).textContent="";l.classList.remove("win")});
+  $("#go").onclick=()=>{if(busy)return;busy=true;reset();void box.offsetWidth;let first=true;tone({type:"square",f:660,dur:.12,vol:.06});
+    lanes.forEach((l,i)=>{const r=$(".run",l),ms=R[i][3];r.style.transition=`left ${ms}ms linear`;r.style.left="calc(100% - 34px)";
+      setTimeout(()=>{$(".tm",l).textContent=R[i][2];if(first){first=false;l.classList.add("win");tone({type:"triangle",f:880,f2:1320,dur:.25,vol:.1})}if(i===0)busy=false},ms)})};
+})();
+
+/* ---- quiz ---- */
+(function(){
+  const Q=[
+   ["Which method used rhythmic beats to signal danger or call people to gather?",["Drum communication","Signal flags","Telegraph","Radio"],0],
+   ["Which was especially useful for ships when voice communication was not possible?",["Television","Signal flags","Telephone","Postal system"],1],
+   ["Which used electrical signals and codes such as Morse code?",["Telegraph","Carrier pigeons","Horns","Smoke signals"],0],
+   ["Which made real-time conversation possible through voice over electrical lines?",["Written communication","Telegraph","Telephone","Signal flags"],2],
+   ["Which sent information wirelessly through electromagnetic waves for broadcasting?",["Postal system","Radio","Drums","Telegraph"],1],
+   ["Which helped preserve knowledge, laws and ideas for future generations?",["Horn signals","Smoke signals","Mobile phones","Written communication"],3],
+   ["Which made communication portable, without fixed telephone lines?",["Mobile phones","Television","Telegraph","Postal system"],0],
+   ["Which uses tools that understand prompts, translate languages and summarize information?",["Radio","Artificial intelligence","Signal flags","Telegraph"],1]
+  ];
+  const box=$("#qbox");let i=0,sc=0;
+  function show(){
+    if(i>=Q.length){const m=sc===Q.length?"Perfect! You're a communication historian. 🏆":sc>=6?"Great job! Almost there.":sc>=4?"Good effort. Scroll back up and explore again!":"Keep exploring. Every signal has a story!";
+      box.innerHTML=`<div class="qres"><div class="big">${sc} / ${Q.length}</div><p>${m}</p><button class="b" id="qr" type="button">Play again</button></div>`;$("#qr").onclick=()=>{i=0;sc=0;show()};return}
+    const [q,o,c]=Q[i];const idx=o.map((t,k)=>k).sort(()=>Math.random()-.5);
+    box.innerHTML=`<div class="qp">Question ${i+1} of ${Q.length} · Score ${sc}</div><h3>${esc(q)}</h3><div class="qo">${idx.map(k=>`<button class="b" type="button" data-k="${k}">${esc(o[k])}</button>`).join("")}</div><p class="qf"></p>`;
+    $$(".qo .b",box).forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===c;$$(".qo .b",box).forEach(x=>{x.disabled=true;if(+x.dataset.k===c)x.classList.add("ok")});
+      if(ok){sc++;tone({type:"triangle",f:660,f2:990,dur:.18,vol:.1});$(".qf",box).textContent="Correct! ✅"}else{b.classList.add("no");tone({type:"sawtooth",f:200,f2:120,dur:.25,vol:.06});$(".qf",box).textContent="Not quite. The correct answer is highlighted."}
+      setTimeout(()=>{i++;show()},1500)});
+  }
+  show();
+})();
+
+/* ---- ember cursor trail ---- */
+(function(){
+  if(matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=$("#trail"),x=c.getContext("2d"),P=[];let W,H,run=false;
+  const fit=()=>{W=c.width=innerWidth;H=c.height=innerHeight};fit();addEventListener("resize",fit);
+  addEventListener("mousemove",e=>{for(let i=0;i<2;i++)P.push({x:e.clientX,y:e.clientY,vx:rnd(-.6,.6),vy:rnd(-1.3,-.2),l:0,m:rnd(28,55)});if(!run){run=true;requestAnimationFrame(tick)}});
+  function tick(){x.clearRect(0,0,W,H);const col=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#ff8a3d";
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.l++;p.x+=p.vx;p.y+=p.vy;if(p.l>p.m){P.splice(i,1);continue}
+      x.globalAlpha=1-p.l/p.m;x.fillStyle=col;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(p.x,p.y,2.6*(1-p.l/p.m)+.4,0,7);x.fill()}
+    x.globalAlpha=1;x.shadowBlur=0;if(P.length)requestAnimationFrame(tick);else run=false}
+})();
+</script>
+</body>
+</html>
